@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邹礼 — AI Agent · AI 全栈开发者</title>
+  <meta name="description" content="邹礼的个人主页 — AI Agent 应用开发 / AI 全栈开发 / LLM 应用开发 / RAG 知识库">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf9f7;
+      --bg-warm: #f3f1ee;
+      --surface: #ffffff;
+      --border: #e2ded9;
+      --border-dark: #c8c2b8;
+      --text: #1a1a1a;
+      --text-secondary: #4a4a48;
+      --text-muted: #8a8578;
+      --text-dim: #b5b0a5;
+      --accent: #2d5a3d;
+      --accent-hover: #234a32;
+      --accent-light: #3d7a52;
+      --accent-bg: #eef5f0;
+      --serif: 'Cormorant Garamond', 'Noto Sans SC', Georgia, serif;
+      --sans: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+      --max-width: 720px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.01em;
+    }
+
+    ::selection {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    a { color: var(--accent); }
+
+    /* ===== Layout ===== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ===== Nav ===== */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,249,247,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ===== Header ===== */
+    header {
+      padding: 72px 0 0;
+    }
+
+    .header-name {
+      font-family: var(--serif);
+      font-size: 52px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .header-role {
+      font-size: 15px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    .header-line {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 0 0 28px;
+    }
+
+    .header-intro {
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .header-intro strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .header-contact a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 1px;
+      transition: all .2s;
+    }
+    .header-contact a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .header-contact .dot-sep {
+      color: var(--text-dim);
+    }
+
+    /* ===== Status Bar ===== */
+    .status-bar {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    /* ===== Sections ===== */
+    section {
+      padding: 56px 0 0;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ===== Education ===== */
+    .edu-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-school {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .edu-degree {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .edu-date {
+      font-size: 13px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      margin-left: 20px;
+    }
+
+    /* ===== Skills ===== */
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-group:first-child { padding-top: 0; }
+    .skill-group:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .skill-name {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .skill-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+    }
+
+    .skill-desc .tech {
+      display: inline;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .skill-desc .tech::before {
+      content: ' · ';
+      color: var(--text-dim);
+    }
+
+    .skill-desc .tech:first-child::before {
+      content: '';
+    }
+
+    /* ===== Projects ===== */
+    .project-entry {
+      padding-bottom: 44px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .project-date {
+      font-size: 13px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      margin-left: 16px;
+    }
+
+    .project-type {
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .project-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .project-body em {
+      color: var(--text);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .project-tech {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 0.02em;
+    }
+
+    .project-link {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 1px;
+      transition: color .2s;
+    }
+
+    .project-link:hover {
+      color: var(--accent-hover);
+    }
+
+    /* ===== Numbers ===== */
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+
+    .number-cell {
+      padding: 28px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .number-cell:last-child {
+      border-right: none;
+    }
+
+    .number-value {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .number-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ===== Awards ===== */
+    .awards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .award-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .award-row:last-child {
+      border-bottom: none;
+    }
+
+    .award-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .award-year {
+      font-size: 13px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      margin-left: 20px;
+    }
+
+    /* ===== Contact ===== */
+    .contact-block {
+      background: var(--bg-warm);
+      padding: 36px;
+      margin-top: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-platform {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .contact-value {
+      font-size: 15px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border-dark);
+      padding-bottom: 1px;
+      transition: all .2s;
+      display: inline;
+    }
+
+    .contact-value:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 56px 0 40px;
+      margin-top: 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+      margin: 56px 0 0;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      nav .inner { padding: 0 20px; }
+      .nav-links { display: none; }
+      header { padding-top: 48px; }
+      .header-name { font-size: 38px; }
+      .header-intro { font-size: 16px; }
+      .skill-group { grid-template-columns: 1fr; gap: 6px; }
+      .project-header { flex-direction: column; }
+      .project-date { margin-left: 0; margin-top: 4px; }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .number-cell:nth-child(2) { border-right: none; }
+      .number-cell:nth-child(1),
+      .number-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-block { padding: 24px; }
+      .status-bar { flex-wrap: wrap; gap: 12px; }
+      .header-contact { flex-direction: column; gap: 8px; }
+      .header-contact .dot-sep { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="inner">
+      <span class="nav-name">邹礼</span>
+      <ul class="nav-links">
+        <li><a href="#education">教育</a></li>
+        <li><a href="#skills">技能</a></li>
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#highlights">亮点</a></li>
+        <li><a href="#contact">联系</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header>
+      <div class="header-name">邹礼</div>
+      <div class="header-role">AI Agent · AI 全栈开发者</div>
+      <div class="header-line"></div>
+      <p class="header-intro">
+        专注 <strong>AI Agent 应用开发</strong>、<strong>LLM 应用</strong>、<strong>RAG 知识库</strong>与<strong>AI 全栈</strong>。
+        3 个 0→1 上线 AI 产品，覆盖 Agent Workflow 编排、RAG 检索链路与工程化部署全链路。
+        Vite 官方生态 Contributor，AI-Native 开发模式深度实践者。
+      </p>
+      <div class="header-contact">
+        <a href="mailto:2972854873@qq.com">2972854873@qq.com</a>
+        <span class="dot-sep">·</span>
+        <a href="tel:15914151320">15914151320</a>
+        <span class="dot-sep">·</span>
+        <a href="https://github.com/yukinoshi" target="_blank" rel="noopener">GitHub</a>
+        <span class="dot-sep">·</span>
+        <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener">Bilibili</a>
+      </div>
+      <div class="status-bar">
+        <div class="status-item">
+          <span class="status-dot"></span>
+          深圳
+        </div>
+        <div class="status-item">
+          <span class="status-dot"></span>
+          2026 届应届
+        </div>
+        <div class="status-item">
+          <span class="status-dot"></span>
+          随时可到岗
+        </div>
+      </div>
+    </header>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-label">教育背景</div>
+      <div class="edu-block">
+        <div>
+          <div class="edu-school">广州软件学院</div>
+          <div class="edu-degree">计算机科学与技术 · 学士（统招全日制本科）</div>
+        </div>
+        <div class="edu-date">2024 — 2026</div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-label">技术栈</div>
+      <div class="skills-list">
+        <div class="skill-group">
+          <div class="skill-name">AI / Agent</div>
+          <div class="skill-desc">
+            LangChain、LangGraph 多阶段工作流编排；Prompt Engineering、Tool Calling、Structured Output（Pydantic / Zod）、MCP 协议、OpenAI Compatible API、多模型接入与调用；Agent Workflow、RAG、Embedding、Retriever、SSE 流式响应、Conversation Memory
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-name">前端开发</div>
+          <div class="skill-desc">
+            React、Next.js（App Router / SSR / SSG / ISR）、Vue2 / Vue3、React Native；TypeScript、Hooks、组件化、状态管理、路由；Ant Design、Element UI、TailwindCSS、响应式布局、CSS 工程化与原子化
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-name">后端开发</div>
+          <div class="skill-desc">
+            Python 主力（精通）、FastAPI 异步 I/O；Node.js（Nest.js / Express / Koa）；RESTful API 设计、JWT 鉴权、文件上传、第三方服务集成；HTTP/HTTPS、WebSocket、SSE、Cookie、CORS、HTTP Cache、XSS/CSRF 防护
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-name">数据库与部署</div>
+          <div class="skill-desc">
+            PostgreSQL、MySQL、Redis、Pgvector、Chromadb、MongoDB（了解）；Prisma ORM、SQLAlchemy；数据库建模、缓存设计、多表关联与 SQL 优化；Docker 容器化、Nginx 反向代理、Linux 运维、PM2 多进程部署
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-name">工程化与开源</div>
+          <div class="skill-desc">
+            Git、GitHub、SVN、Vite、Webpack、ESLint、Less / Scss；项目构建、部署、环境配置与性能优化；Vite 官方生态 Contributor
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-name">AI 辅助开发</div>
+          <div class="skill-desc">
+            Codex、Claude Code、Cursor、GitHub Copilot；AI Native（Vibe Coding）开发模式：代码生成、调试、重构
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label">项目经历</div>
+
+      <div class="project-entry">
+        <div class="project-header">
+          <div class="project-title">高木 AI 驱动前端应用生成平台</div>
+          <div class="project-date">2025.12 — 2026.04</div>
+        </div>
+        <div class="project-type">高木科技（深圳）· 全栈开发实习 · AI 驱动的前端应用生成平台</div>
+        <div class="project-body">
+          设计多阶段 Agent 架构，基于 LangGraph 构建状态驱动 Workflow，将代码生成拆分为需求分析、页面规划、代码生成等执行节点；设计节点级重试与错误定位机制，提升流程稳定性与可观测性。基于 LangChain Structured Output + Pydantic / Zod 构建结构化输出协议，Function Calling 约束模型输出，实现类型校验与自动回退。设计 LLM 推理 + 程序确定性执行混合架构，打通代码生成、在线运行与实时验证闭环。基于 import / require 扫描实现依赖自动补全，引入 AST 后处理修复增强渲染安全。构建 Global / Phase / Node 三级 Mock 调试体系，SSE 实现 Thought Chain 展示与版本快照，支持文本与 Figma 双入口生成。<em>Demo 交付从 1~2 天缩短至分钟级，效率提升约 5~10 倍。</em>
+        </div>
+        <div class="project-meta">
+          <span class="project-tech">Python · FastAPI · LangChain · LangGraph · Pydantic · SSE</span>
+          <a href="https://github.com/yukinoshi/yukicodeagent-server" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="project-entry">
+        <div class="project-header">
+          <div class="project-title">星链英语</div>
+          <div class="project-date">2025.12 — 2026.03</div>
+        </div>
+        <div class="project-type">AI 教育产品 · 英语词汇学习智能平台</div>
+        <div class="project-body">
+          设计并实现 AI 学习助手 Agent，基于 LangChain 构建多轮对话 Workflow，结合课程内容、学习记录及用户问题进行上下文管理；通过 Prompt Engineering、Tool Calling 实现知识讲解、学习建议及任务引导能力，支持课程、文章及音乐内容智能问答。基于 LangChain + Pgvector 构建课程知识库，完成文档解析、文本切分、Embedding、向量存储及 Retriever 检索等完整 RAG 流程，Agent 动态检索课程知识构建上下文，实现知识增强问答。基于课程进度、学习记录及用户目标构建学习任务规划能力，支持学习建议生成、学习路径规划及阶段性任务引导。
+        </div>
+        <div class="project-meta">
+          <span class="project-tech">Python · FastAPI · LangChain · Pgvector</span>
+        </div>
+      </div>
+
+      <div class="project-entry">
+        <div class="project-header">
+          <div class="project-title">LearnHub 社区平台</div>
+          <div class="project-date">2026.02 — 2026.06</div>
+        </div>
+        <div class="project-type">学习社区平台 · 前后台双端</div>
+        <div class="project-body">
+          负责社区平台前后台双端开发，完成内容管理、社区互动等核心业务模块开发，统一 Axios 请求封装及 TypeScript 类型定义。基于 Vue3 Composition API 与自定义 Hooks 抽离公共业务逻辑，封装 WangEditor 富文本编辑器及图片上传能力，结合自动导入与按需加载优化工程化配置。基于 Node.js + Express 构建 RESTful API，采用 Prisma ORM 完成数据库访问层开发；结合 JWT + RefreshToken 完成身份认证，并通过 Redis 缓存热点数据。集成大模型 API 实现文章智能摘要，结合 Prompt Engineering 与缓存失效策略减少重复调用成本。封装图片懒加载，结合路由缓存、资源预取优化首屏加载性能；基于浏览器指纹实现评论免登录。基于 Linux、Nginx、PM2 完成 HTTPS、反向代理及多进程部署，结合日志监控与异常重启机制提升系统稳定性。
+        </div>
+        <div class="project-meta">
+          <span class="project-tech">Vue3 · TypeScript · Vite · Ant Design · Prisma · Node.js · Express · MySQL · Redis · Nginx · PM2</span>
+          <a href="https://github.com/yukinoshii/blogzl" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Highlights -->
+    <section id="highlights">
+      <div class="section-label">亮点</div>
+      <div class="numbers-grid">
+        <div class="number-cell">
+          <div class="number-value">3</div>
+          <div class="number-label">完整 AI Agent 产品落地</div>
+        </div>
+        <div class="number-cell">
+          <div class="number-value">5–10×</div>
+          <div class="number-label">Demo 交付效率提升</div>
+        </div>
+        <div class="number-cell">
+          <div class="number-value">Vite</div>
+          <div class="number-label">官方生态 Contributor</div>
+        </div>
+        <div class="number-cell">
+          <div class="number-value">3.8</div>
+          <div class="number-label">GPA · 学院单项奖学金</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 36px;">
+        <div class="awards-list">
+          <div class="award-row">
+            <span class="award-text">蓝桥杯广东省 Java 程序设计大赛三等奖</span>
+            <span class="award-year">2022.09</span>
+          </div>
+          <div class="award-row">
+            <span class="award-text">广东省技能大赛网络搭建项目三等奖</span>
+            <span class="award-year">2025.06</span>
+          </div>
+          <div class="award-row">
+            <span class="award-text">学院单项奖学金三等奖</span>
+            <span class="award-year">2022.09</span>
+          </div>
+          <div class="award-row">
+            <span class="award-text">B 站技术分享 — AI 开发相关内容输出</span>
+            <span class="award-year">持续更新</span>
+          </div>
+          <div class="award-row">
+            <span class="award-text">英语四级（熟练）— 可阅读英文技术文档，可进行日常交流</span>
+            <span class="award-year">CET-4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-label">联系方式</div>
+      <div class="contact-block">
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div class="contact-platform">邮箱</div>
+            <a href="mailto:2972854873@qq.com" class="contact-value">2972854873@qq.com</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-platform">电话</div>
+            <a href="tel:15914151320" class="contact-value">15914151320</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-platform">GitHub</div>
+            <a href="https://github.com/yukinoshi" target="_blank" rel="noopener" class="contact-value">github.com/yukinoshi</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-platform">GitHub（备用）</div>
+            <a href="https://github.com/yukinoshii" target="_blank" rel="noopener" class="contact-value">github.com/yukinoshii</a>
+          </div>
+          <div class="contact-item">
+            <div class="contact-platform">Bilibili</div>
+            <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener" class="contact-value">space.bilibili.com/33738955</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-text">© 2026 邹礼 · AI Agent · AI 全栈开发者 · 深圳</div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
