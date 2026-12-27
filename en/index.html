@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuki — Full-stack Developer</title>
+  <meta name="description" content="Yuki is a full-stack developer in Shenzhen with experience in AI agents, AI hardware, Python, Node.js, Google Cloud and AWS. Explore projects and open-source work.">
+  <link rel="alternate" hreflang="zh-CN" href="https://personal-homepage-ten-opal.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://personal-homepage-ten-opal.vercel.app/en/">
+  <link rel="icon" type="image/svg+xml" href="../assets/yukino.svg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="../style.css?v=2">
+  <script src="../main.js?v=2" defer></script>
+</head>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="3"/>
+      <path d="m3 6 7.8 6.2a2 2 0 0 0 2.4 0L21 6"/>
+    </symbol>
+    <!-- GitHub and Bilibili marks from Simple Icons (CC0) -->
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="bilibili" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></symbol>
+    <symbol id="job" viewBox="0 0 24 24">
+      <rect x="2" y="7" width="20" height="14" rx="3"/>
+      <path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 4 20 0M12 13v3"/>
+    </symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Yuki home">
+        <img src="../assets/yukino.svg" width="38" height="35" alt="">Yuki
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="language" href="../" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文" title="简体中文">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>中文
+      </a>
+      <button class="mode" type="button" aria-label="Dark mode" aria-pressed="true" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9.25 9.25 0 0 1 9.5 3.2a9.2 9.2 0 1 0 11.3 11.3Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="greeting">
+      <div class="wrap">
+        <p class="role"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m9 0h9"/></svg>Full-stack developer</p>
+        <h1 id="greeting">Hi, I’m <span>Yuki</span></h1>
+        <p class="lead">I build AI agents and have worked on AI hardware. At work, I use Python, Node.js, GCP and AWS.</p>
+        <p class="now">
+          <span><i class="status-dot"></i>Joining <strong>Waybox</strong></span>
+          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>
+          </svg>Shenzhen <time class="clock"></time></span>
+        </p>
+        <div class="socials">
+          <a href="https://github.com/yukinoshi" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
+          </a>
+          <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#bilibili"/></svg>Bilibili
+          </a>
+          <a href="mailto:2972854873@qq.com">
+            <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Email
+          </a>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="sky" aria-hidden="true"></div>
+        <button type="button" class="cat" aria-label="Pet the cat" title="Pet the cat" hidden>
+          <svg viewBox="0 0 11 10" aria-hidden="true">
+            <path fill="#ff6179" d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/>
+            <path fill="#ffd6c3" d="M2 2h1v1H2v1H1V3h1z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Selected projects</h2>
+        <a class="more" href="https://github.com/yukinoshi?tab=repositories" target="_blank" rel="noopener">
+          All repos <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+      <article class="feature" id="greeting-assistant" aria-labelledby="assistant-title">
+        <div class="feature-copy">
+          <div class="project-head">
+            <svg class="mark greeting" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M8 4h16a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-7l-7 5v-5H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/>
+              <path d="M10.5 12v1m11-1v1M12 17q4 4.5 8 0"/>
+            </svg>
+            <h3 id="assistant-title">BOSS Zhipin Outreach Assistant</h3>
+          </div>
+          <p class="hook">Which project should you lead with for this role?</p>
+          <p>I turned my approach to messaging recruiters into a set of AI skills. Build a profile once from your résumé and project notes. Paste in a job description and the assistant drafts an introduction around the most relevant work you’ve done.</p>
+          <p>It keeps the fit assessment and application tips separate from your message. You can compare reads, replies and interview invitations to see where to improve.</p>
+          <p>The development version also tailors your résumé, exports a PDF locally and flags requirements your experience doesn’t clearly cover.</p>
+          <div class="feature-links">
+            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#github"/></svg>View source
+            </a>
+            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator/tree/8b8e4267538116e99ec949eeda610530debd5abb" target="_blank" rel="noopener">
+              Résumé builder (preview) <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </div>
+        <fieldset class="demo">
+          <legend>Choose a role to see a sample message</legend>
+          <div class="examples">
+            <input type="radio" id="role-ai" name="role" aria-describedby="sample-ai" checked>
+            <label for="role-ai">AI apps</label>
+            <div class="example" id="sample-ai">
+              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>Role<span>Generate frontend code with a multi-step AI agent</span></p>
+              <blockquote>Hi! At Gaomu, I built an AI agent that turns designs into web pages. I used LangGraph to separate requirements analysis, layout planning and code generation. Each step validates its output and can retry independently. What’s been the trickiest part for your team?</blockquote>
+              <aside><strong>Interview question</strong>How would you retry one step without losing earlier results?</aside>
+            </div>
+            <input type="radio" id="role-front" name="role" aria-describedby="sample-front">
+            <label for="role-front">Frontend</label>
+            <div class="example" id="sample-front">
+              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>Role<span>Visualize classroom data with Vue</span></p>
+              <blockquote>Hi! I built dashboards for teachers with Vue and ECharts. When teachers asked to see which topics each question covered, I updated the API and added topic tags to bulk exports. How do teachers use your product day to day?</blockquote>
+              <aside><strong>Interview question</strong>How would you export 10,000 questions without freezing the browser?</aside>
+            </div>
+            <input type="radio" id="role-full" name="role" aria-describedby="sample-full">
+            <label for="role-full">Full stack</label>
+            <div class="example" id="sample-full">
+              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>Role<span>Build and launch a community platform</span></p>
+              <blockquote>Hi! I helped launch LearnHub, from its Vue 3 editor and Node.js API to deployment on Linux. I also cached AI summaries so we only regenerated them when an article changed. What community features are next on your roadmap?</blockquote>
+              <aside><strong>Interview question</strong>What if an author edits a post while its summary is being generated?</aside>
+            </div>
+          </div>
+        </fieldset>
+      </article>
+
+      <div class="projects">
+        <a class="project" href="https://github.com/yukinoshi/yukicodeagent-server" target="_blank" rel="noopener">
+          <div class="project-head">
+            <svg class="mark code" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="2.5" y="4.5" width="27" height="23" rx="4.5"/><path d="M3 10.5h26M7 7.5h.2M11 7.5h.2M11 16l-3 3 3 3m10-6 3 3-3 3m-4-7-2 8"/>
+            </svg>
+            <h3>YukiCodeAgent</h3>
+            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </div>
+          <p>Turn a prompt, screenshot or Figma design into a working web page.</p>
+          <p>I use LangGraph to coordinate code generation and Sandpack to run the result. You can preview a page alongside its source, then download the code and keep building locally.</p>
+          <div class="stack">Next.js<span>TypeScript</span><span>LangGraph</span></div>
+        </a>
+        <a class="project" href="https://github.com/shengjidaguai-china/BossHunter" target="_blank" rel="noopener">
+          <div class="project-head">
+            <svg class="mark hunter" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="6.5"/>
+              <path d="m15 17 9-9m-3 3 .8-5L27 1.8 27 5l3.2.1L26 10.2 21 11Z" fill="var(--tile)"/>
+            </svg>
+            <h3>BossHunter</h3>
+            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </div>
+          <p>I contribute to this open-source job search agent that helps people narrow down long lists of openings.</p>
+          <p>It filters by keyword, then scores each role against your résumé. You choose whom to contact and track each conversation on a dashboard.</p>
+          <div class="stack">Python<span>SQLite</span><span>CDP</span></div>
+        </a>
+        <a class="project" href="https://github.com/yukinoshi/lazyskill" target="_blank" rel="noopener">
+          <div class="project-head">
+            <svg class="mark lazy" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M18 2 5 18h9l-1 12 14-17h-10Z"/><path d="M6 6v5M3.5 8.5h5M25 22v5m-2.5-2.5h5"/>
+            </svg>
+            <h3>LazySkill</h3>
+            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
+          </div>
+          <p>How can a coding agent pick up where the last session ended?</p>
+          <p>I break requirements into testable scenarios. The agent writes tests, implements each feature and commits the code. Scripts save progress and test results in the repo for the next session.</p>
+          <div class="stack">JavaScript<span>QoderWork</span><span>TDD</span></div>
+        </a>
+      </div>
+      <div class="earlier">
+        <article>
+          <div><h3>Xinglian English</h3><span>Dec 2025 – Mar 2026</span></div>
+          <div>
+            <p>A word can mean one thing in a textbook and another in a song. I indexed lessons, articles and lyrics in a vector database. The tutor retrieves the relevant passage, explains the word in context and uses the learner’s history to plan the next exercise.</p>
+            <div class="stack">Python<span>FastAPI</span><span>LangChain</span><span>pgvector</span></div>
+          </div>
+        </article>
+        <article>
+          <div><h3>LearnHub</h3><span>Feb 2026 – Jun 2026</span></div>
+          <div>
+            <p>I built the community site and its admin tools, including rich-text editing, image uploads, publishing and comments. I cached AI summaries until the article changed and deployed the app on Linux with Nginx and PM2.</p>
+            <div class="stack">Vue 3<span>Node.js</span><span>Prisma</span><span>Redis</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section background" id="experience" aria-label="Experience, skills and open source">
+      <div>
+        <h2>Experience</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Waybox</h3><span class="current">Onboarding</span>
+            <p>Full-stack developer</p>
+          </li>
+          <li>
+            <h3>Gaomu Technology</h3><span>Dec 2025 – Apr 2026</span>
+            <p>Full-stack development intern · Shenzhen</p>
+            <p><strong>AI app builder.</strong> I built the workflow that turns requirements into working code. It checks imports, adds missing dependencies and uses an abstract syntax tree to fix the generated code. Demos that once took a day or two were ready to preview in minutes.</p>
+            <p><strong>Teacher dashboard.</strong> I worked on the question bank and classroom analytics. When teachers needed topic tags in their exports, I extended the Express API and handled large downloads in Vue.</p>
+          </li>
+          <li id="education">
+            <h3>Software Engineering Institute of Guangzhou</h3><span>2024 – 2026</span>
+            <p>Bachelor’s in Computer Science and Technology · GPA 3.8</p>
+          </li>
+        </ol>
+        <div class="awards">
+          <h3>Awards</h3>
+          <p><time datetime="2025-06">2025</time>Third Prize, Network Setup, Guangdong Skills Competition</p>
+          <p><time datetime="2022-09">2022</time>Third Prize, Java Programming, Lanqiao Cup (Guangdong)</p>
+          <p><time datetime="2022-09">2022</time>College Merit Scholarship, Third Class</p>
+        </div>
+      </div>
+      <div id="skills">
+        <h2>Technical skills</h2>
+        <dl class="toolkit">
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9Zm9-2v6m-3-3h6"/></svg>AI applications</dt>
+            <dd>I have hands-on experience building AI agents and working with AI hardware.</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5M18 7l5 5-5 5m-4-13-4 16"/></svg>Frontend</dt>
+            <dd>I use TypeScript, Vue, React and Next.js to build web apps, including live code previews, rich-text editors and dashboards with ECharts.</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2m-2 11h2"/></svg>Backend</dt>
+            <dd>Python and Node.js</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-1-9.9 6.5 6.5 0 0 1 12.6 1A4.5 4.5 0 0 1 18 19Z"/></svg>Cloud platforms</dt>
+            <dd>I’ve used Google Cloud (GCP) and Amazon Web Services (AWS) at work.</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Data and deployment</dt>
+            <dd>I use PostgreSQL and MySQL for storage, Redis for caching and Docker for containerization. On Linux, I configure Nginx, HTTPS and PM2.</dd>
+          </div>
+        </dl>
+        <div class="contributions" id="highlights">
+          <h2>Open source</h2>
+          <a href="https://github.com/voidzero-dev/vite-plus" target="_blank" rel="noopener">Vite+ <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="https://github.com/shengjidaguai-china/BossHunter" target="_blank" rel="noopener">BossHunter <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>I share how I build AI apps on <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener">Bilibili</a>. Have a project in mind? I’d love to hear from you.</p>
+      </div>
+      <div class="address">
+        <a href="mailto:2972854873@qq.com">2972854873@qq.com</a>
+        <button type="button" class="copy" aria-label="Copy email address" title="Copy email address" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/>
+          </svg>
+        </button>
+        <span role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© 2026 Yuki</span>
+    <a href="#home">Back to top<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+  </footer>
+</body>
+</html>

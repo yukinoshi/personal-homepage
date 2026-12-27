@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>邹礼 · yukino — 全栈开发者</title>
-  <meta name="description" content="邹礼（yukino），深圳的全栈开发者。看看我做的 BOSS 直聘打招呼助手、YukiCodeAgent 和 LazySkill，了解我在 AI 应用、教育产品和开源社区的实践。">
+  <title>邹礼 · Yuki — 全栈开发者</title>
+  <meta name="description" content="邹礼（Yuki），深圳的全栈开发者。有 AI Agent 实战经验，也参与过 AI 硬件项目。后端使用 Python 和 Node.js，工作中用过 GCP 和 AWS。">
+  <link rel="alternate" hreflang="zh-CN" href="https://personal-homepage-ten-opal.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://personal-homepage-ten-opal.vercel.app/en/">
   <link rel="icon" type="image/svg+xml" href="assets/yukino.svg">
   <script>
     try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,8 +33,8 @@
   </svg>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#home" aria-label="yukino 首页">
-        <img src="assets/yukino.svg" width="38" height="35" alt="">yukino
+      <a class="brand" href="#home" aria-label="Yuki 首页">
+        <img src="assets/yukino.svg" width="38" height="35" alt="">Yuki
       </a>
       <nav aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
@@ -40,7 +42,10 @@
         <a href="#experience">经历</a>
         <a href="#contact">联系</a>
       </nav>
-      <button class="mode" type="button" aria-label="深色模式" aria-pressed="false" hidden>
+      <a class="language" href="en/" lang="en" hreflang="en" aria-label="EN · English" title="English">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg>EN
+      </a>
+      <button class="mode" type="button" aria-label="深色模式" aria-pressed="true" hidden>
         <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9.25 9.25 0 0 1 9.5 3.2a9.2 9.2 0 1 0 11.3 11.3Z"/></svg>
         <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/>
@@ -49,19 +54,17 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <main>
     <section class="intro" aria-labelledby="greeting">
-      <div class="bio">
-        <h1 id="greeting">你好，我是<span>邹礼<svg viewBox="0 0 144 16" aria-hidden="true" preserveAspectRatio="none">
-          <path d="M3 10Q54-2 128 4Q136 5 141 8Q142 10 137 10Q64 7 8 15Q-1 15 3 10Z"/>
-          <path d="M47 12q40-6 79-2l6 2q-40-2-81 2Z"/>
-        </svg></span></h1>
-        <p class="lead">全栈开发者，做过 AI 编程工具和教育产品。<br>最近在打磨<a href="#greeting-assistant">打招呼助手</a>，帮人写好求职开场白。</p>
+      <div class="wrap">
+        <p class="role"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m9 0h9"/></svg>Full-stack developer</p>
+        <h1 id="greeting">你好，我是<span>邹礼</span></h1>
+        <p class="lead">我做 AI Agent，也参与过 AI 硬件项目。<br>工作中用 Python、Node.js、GCP 和 AWS。</p>
         <p class="now">
           <span><i class="status-dot"></i>正在入职 <strong>Waybox</strong></span>
           <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>
-          </svg>深圳</span>
+          </svg>深圳 <time class="clock"></time></span>
         </p>
         <div class="socials">
           <a href="https://github.com/yukinoshi" target="_blank" rel="noopener">
@@ -75,10 +78,18 @@
           </a>
         </div>
       </div>
-      <img class="desk" src="assets/desk.webp" width="1080" height="720" alt="戴着耳机写代码，桌边睡着一只橘猫" fetchpriority="high">
+      <div class="scene">
+        <div class="sky" aria-hidden="true"></div>
+        <button type="button" class="cat" aria-label="摸摸橘猫" title="摸摸橘猫" hidden>
+          <svg viewBox="0 0 11 10" aria-hidden="true">
+            <path fill="#ff6179" d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1z"/>
+            <path fill="#ffd6c3" d="M2 2h1v1H2v1H1V3h1z"/>
+          </svg>
+        </button>
+      </div>
     </section>
 
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
         <h2 id="projects-title">精选项目</h2>
         <a class="more" href="https://github.com/yukinoshi?tab=repositories" target="_blank" rel="noopener">
@@ -192,7 +203,7 @@
       </div>
     </section>
 
-    <section class="section background" id="experience" aria-label="经历、技术栈和开源贡献">
+    <section class="wrap section background" id="experience" aria-label="经历、技术栈和开源贡献">
       <div>
         <h2>个人经历</h2>
         <ol class="timeline">
@@ -223,7 +234,7 @@
         <dl class="toolkit">
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9Zm9-2v6m-3-3h6"/></svg>AI 应用</dt>
-            <dd>用 LangGraph 编排多步任务，用 LangChain 和 pgvector 做知识库检索。模型返回的结果交给 Pydantic 或 Zod 校验。</dd>
+            <dd>有 AI Agent 实战经验，也参与过 AI 硬件项目。</dd>
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5M18 7l5 5-5 5m-4-13-4 16"/></svg>前端开发</dt>
@@ -231,7 +242,11 @@
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2m-2 11h2"/></svg>后端开发</dt>
-            <dd>用 Python 和 FastAPI 接入模型服务，用 Node.js 和 Express 写业务接口。长任务通过 SSE 把每一步的进度推到页面。</dd>
+            <dd>Python、Node.js</dd>
+          </div>
+          <div>
+            <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-1-9.9 6.5 6.5 0 0 1 12.6 1A4.5 4.5 0 0 1 18 19Z"/></svg>云平台</dt>
+            <dd>工作中使用过 Google Cloud（GCP）和 Amazon Web Services（AWS）。</dd>
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>数据与部署</dt>
@@ -246,7 +261,7 @@
       </div>
     </section>
 
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
       <div>
         <h2 id="contact-title">联系我</h2>
         <p>我也会在 <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener">B 站</a> 分享 AI 开发过程。想聊项目或一起做点东西，欢迎来信。</p>
@@ -264,7 +279,7 @@
   </main>
 
   <footer class="wrap">
-    <span>© 2026 邹礼 · yukino</span>
+    <span>© 2026 邹礼 · Yuki</span>
     <a href="#home">回到顶部<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
   </footer>
 </body>

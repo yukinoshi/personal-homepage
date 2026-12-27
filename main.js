@@ -1,4 +1,5 @@
 const root = document.documentElement;
+const english = root.lang === 'en';
 const mode = document.querySelector('.mode');
 mode.hidden = false;
 mode.setAttribute('aria-pressed', root.dataset.theme === 'dark');
@@ -20,14 +21,14 @@ if (navigator.clipboard?.writeText) {
   copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(address.textContent);
-      statusMessage.textContent = '邮箱已复制';
+      statusMessage.textContent = english ? 'Email address copied' : '邮箱已复制';
     } catch {
       const range = document.createRange();
       range.selectNodeContents(address);
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      statusMessage.textContent = '已选中邮箱，请手动复制';
+      statusMessage.textContent = english ? 'Address selected. Copy it manually.' : '已选中邮箱，请手动复制';
     }
     clearTimeout(resetStatus);
     resetStatus = setTimeout(() => { statusMessage.textContent = ''; }, 2500);
@@ -38,27 +39,76 @@ if (navigator.clipboard?.writeText) {
 const links = [...document.querySelectorAll('nav a')];
 const sections = links.map(link => document.querySelector(link.hash));
 const header = document.querySelector('.site-header');
+const language = document.querySelector('.language');
+if (location.protocol === 'file:') language.href += 'index.html';
 function updateLocation() {
   const offset = header.offsetHeight + 42;
   const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  const target = document.getElementById(location.hash.slice(1));
+  const targetTop = target?.getBoundingClientRect().top;
+  const targetVisible = targetTop >= header.offsetHeight - 1 && targetTop < window.innerHeight;
   let active = 0;
   sections.forEach((section, i) => {
     if (section.getBoundingClientRect().top <= offset) active = i;
   });
   if (atBottom) {
-    const requested = links.findIndex(link => link.hash === location.hash);
-    if (requested > 0 && sections[requested].getBoundingClientRect().top >= header.offsetHeight) {
+    const requested = sections.findIndex((section, i) => i > 0 && section.contains(target));
+    if (requested > 0 && targetVisible) {
       active = requested;
     } else if (window.scrollY > 0) {
       active = links.length - 1;
     }
   }
-  links.forEach((link, i) => {
-    if (i === active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  const current = links[active];
+  if (!current.hasAttribute('aria-current')) {
+    for (const link of links) link.removeAttribute('aria-current');
+    current.setAttribute('aria-current', 'location');
+  }
+  const section = !active ? '' : targetVisible && sections[active].contains(target) ? location.hash : current.hash;
+  if (language.hash !== section) language.hash = section;
 }
 window.addEventListener('scroll', updateLocation, { passive: true });
 window.addEventListener('resize', updateLocation);
 window.addEventListener('hashchange', updateLocation);
 updateLocation();
+
+const clock = document.querySelector('.clock');
+const localTime = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit'
+});
+function showTime() {
+  clock.textContent = localTime.format();
+  setTimeout(showTime, 60000 - Date.now() % 60000);
+}
+showTime();
+
+const cat = document.querySelector('.cat');
+let petTimer;
+cat.hidden = false;
+cat.addEventListener('click', () => {
+  cat.classList.add('petted');
+  for (const animation of cat.getAnimations({ subtree: true })) animation.currentTime = 0;
+  clearTimeout(petTimer);
+  petTimer = setTimeout(() => cat.classList.remove('petted'), 900);
+});
+
+const sky = document.querySelector('.sky');
+const stars = [[54, 19], [61, 7], [64, 26], [71, 16], [78, 8], [82, 26], [91, 11], [96, 22]];
+stars.forEach(([x, y], i) => {
+  const star = document.createElement('i');
+  star.className = 'spark';
+  star.style.left = x + '%';
+  star.style.top = y + '%';
+  star.style.animationDelay = -i * 1.3 + 's';
+  sky.append(star);
+});
+
+const effects = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const card of document.querySelectorAll('.project')) {
+  card.addEventListener('pointermove', event => {
+    if (!effects.matches) return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--x', event.clientX - box.left + 'px');
+    card.style.setProperty('--y', event.clientY - box.top + 'px');
+  });
+}
