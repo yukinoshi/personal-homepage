@@ -1,46 +1,24 @@
-# 邹礼 - 个人主页
+# 邹礼 · yukino
 
-AI Agent 全栈开发者个人主页，可直接部署到 Vercel。
+[访问个人主页](https://personal-homepage-ten-opal.vercel.app/)
+
+原生 HTML、CSS 和 JavaScript 静态站点。无需构建，字体和图片都不依赖外部服务。
 
 ## 本地预览
 
-直接用浏览器打开 `index.html` 即可。
+直接打开 `index.html` 即可查看。也可以在仓库根目录启动本地服务器。
 
-## 部署到 Vercel
-
-### 方式一：Vercel CLI（推荐）
-
-```bash
-# 1. 安装 Vercel CLI
-npm i -g vercel
-
-# 2. 进入项目目录
-cd personal-homepage
-
-# 3. 一键部署
-vercel
-
-# 4. 生产部署（确认无误后）
-vercel --prod
+```sh
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-### 方式二：GitHub + Vercel
+访问 [localhost:8000](http://localhost:8000) 可以测试导航、深色模式和复制邮箱。浏览器禁止写入剪贴板时，可以手动复制页面上的邮箱。
 
-1. 把 `personal-homepage` 目录推到 GitHub 仓库
-2. 到 [vercel.com](https://vercel.com) 用 GitHub 登录
-3. 点击 **Add New Project** → 选择你的仓库
-4. Framework 选 **Other**，直接点 Deploy
+## 更新内容
 
-几分钟后你就能拿到 `xxx.vercel.app` 的公网链接。
+- `index.html` 包含个人简介、项目、经历、开源贡献和联系方式。变更工作状态时，同步修改首屏的 `.now` 和经历列表 `.timeline` 的第一项。
+- `style.css` 控制排版、配色和响应式布局，两套主题的颜色变量在文件开头。
+- `main.js` 处理主题偏好、邮箱复制和导航高亮。
+- `assets/yukino.svg` 用作站点标志和图标，`assets/desk.webp` 是首屏插画。GitHub 和 Bilibili 图标来自 [Simple Icons](https://simpleicons.org/)。
 
-## 文件说明
-
-| 文件 | 用途 |
-|------|------|
-| `index.html` | 个人主页（单文件，含全部样式） |
-| `vercel.json` | Vercel 部署配置 |
-
-## 自定义
-
-- 修改 `index.html` 中的文字内容即可更新页面
-- 样式都在 `<style>` 标签里，改颜色、字体直接改 CSS 变量
+仓库已连接 Vercel。推送到 `main` 会触发主页的正式部署。
