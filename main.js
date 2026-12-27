@@ -100,11 +100,8 @@ function showTime() {
 showTime();
 
 const cat = document.querySelector('.cat');
-const petLink = document.querySelector('.pet-link');
-const petNote = document.querySelector('.pet-note');
 let petTimer;
 cat.hidden = false;
-petNote.hidden = false;
 function petCat() {
   cat.classList.add('petted');
   for (const animation of cat.getAnimations({ subtree: true })) animation.currentTime = 0;
@@ -112,7 +109,6 @@ function petCat() {
   petTimer = setTimeout(() => cat.classList.remove('petted'), 900);
 }
 cat.addEventListener('click', petCat);
-petLink.addEventListener('click', petCat);
 
 const sky = document.querySelector('.sky');
 const stars = [[54, 19], [61, 7], [64, 26], [71, 16], [78, 8], [82, 26], [91, 11], [96, 22]];

@@ -205,17 +205,16 @@ h1 span::after {
   line-height: 1.95;
   color: var(--copy);
 }
-.lead a, .pet-link {
+.lead a {
   color: var(--ink);
+  font-weight: 570;
   text-decoration: underline;
   text-decoration-color: var(--muted);
   text-underline-offset: .25em;
   text-decoration-thickness: 1px;
   white-space: nowrap;
 }
-.lead a { font-weight: 570; }
-.pet-link { text-decoration-style: dotted; }
-.lead a:hover, .pet-link:hover { color: var(--link); text-decoration-color: currentColor; }
+.lead a:hover { color: var(--link); text-decoration-color: currentColor; }
 .socials { gap: 27px; margin-top: 22px; }
 .socials a { gap: 8px; font-size: 16px; font-weight: 560; min-height: 44px; }
 .socials a:hover, .contributions a:hover, .address a:hover { color: var(--link); }
@@ -311,7 +310,6 @@ h1 span::after {
   color: var(--copy);
 }
 .feature-copy p { margin-top: 14px; }
-.feature-copy del { text-decoration-color: var(--link); text-decoration-thickness: 2px; }
 .description code { color: var(--ink); font: .95em var(--mono); }
 .feature-links, .feature-links a, .project-links, .project-links a, .contributions, .contributions a, .toolkit dt {
   display: flex;
