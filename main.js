@@ -64,13 +64,30 @@ function updateLocation() {
     for (const link of links) link.removeAttribute('aria-current');
     current.setAttribute('aria-current', 'location');
   }
-  const section = !active ? '' : targetVisible && sections[active].contains(target) ? location.hash : current.hash;
+  const keepAnchor = targetVisible && sections[active].contains(target);
+  const section = active ? (keepAnchor ? location.hash : current.hash) : '';
   if (language.hash !== section) language.hash = section;
 }
 window.addEventListener('scroll', updateLocation, { passive: true });
 window.addEventListener('resize', updateLocation);
 window.addEventListener('hashchange', updateLocation);
 updateLocation();
+
+// Keep the same example when the reader switches languages in this tab.
+const demo = document.querySelector('.demo');
+const roles = [...demo.querySelectorAll('input[name="role"]')];
+const shorten = demo.querySelector('#shorten');
+try {
+  const saved = roles.find(role => role.id === sessionStorage.getItem('example-role'));
+  if (saved) saved.checked = true;
+  shorten.checked = sessionStorage.getItem('short-example') === 'true';
+} catch {}
+demo.addEventListener('change', () => {
+  try {
+    sessionStorage.setItem('example-role', demo.querySelector('input[name="role"]:checked').id);
+    sessionStorage.setItem('short-example', String(shorten.checked));
+  } catch {}
+});
 
 const clock = document.querySelector('.clock');
 const localTime = new Intl.DateTimeFormat('en-GB', {
@@ -83,14 +100,19 @@ function showTime() {
 showTime();
 
 const cat = document.querySelector('.cat');
+const petLink = document.querySelector('.pet-link');
+const petNote = document.querySelector('.pet-note');
 let petTimer;
 cat.hidden = false;
-cat.addEventListener('click', () => {
+petNote.hidden = false;
+function petCat() {
   cat.classList.add('petted');
   for (const animation of cat.getAnimations({ subtree: true })) animation.currentTime = 0;
   clearTimeout(petTimer);
   petTimer = setTimeout(() => cat.classList.remove('petted'), 900);
-});
+}
+cat.addEventListener('click', petCat);
+petLink.addEventListener('click', petCat);
 
 const sky = document.querySelector('.sky');
 const stars = [[54, 19], [61, 7], [64, 26], [71, 16], [78, 8], [82, 26], [91, 11], [96, 22]];
@@ -102,13 +124,3 @@ stars.forEach(([x, y], i) => {
   star.style.animationDelay = -i * 1.3 + 's';
   sky.append(star);
 });
-
-const effects = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
-for (const card of document.querySelectorAll('.project')) {
-  card.addEventListener('pointermove', event => {
-    if (!effects.matches) return;
-    const box = card.getBoundingClientRect();
-    card.style.setProperty('--x', event.clientX - box.left + 'px');
-    card.style.setProperty('--y', event.clientY - box.top + 'px');
-  });
-}

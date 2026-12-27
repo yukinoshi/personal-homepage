@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>邹礼 · Yuki — 全栈开发者</title>
-  <meta name="description" content="邹礼（Yuki），深圳的全栈开发者。有 AI Agent 实战经验，也参与过 AI 硬件项目。后端使用 Python 和 Node.js，工作中用过 GCP 和 AWS。">
+  <meta name="description" content="邹礼（Yuki）的个人主页。在深圳做全栈开发，准备加入 Waybox。这里有我写的工具、参与的开源项目，还有一只可以摸的橘猫。">
+  <link rel="canonical" href="https://personal-homepage-ten-opal.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://personal-homepage-ten-opal.vercel.app/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="邹礼 · Yuki — 全栈开发者">
+  <meta property="og:description" content="邹礼（Yuki）的个人主页。在深圳做全栈开发，准备加入 Waybox。这里有我写的工具、参与的开源项目，还有一只可以摸的橘猫。">
+  <meta property="og:image" content="https://personal-homepage-ten-opal.vercel.app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="邹礼（Yuki）和橘猫坐在窗边，窗外是深圳的夜景。">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="zh-CN" href="https://personal-homepage-ten-opal.vercel.app/">
   <link rel="alternate" hreflang="en" href="https://personal-homepage-ten-opal.vercel.app/en/">
   <link rel="icon" type="image/svg+xml" href="assets/yukino.svg">
@@ -13,8 +25,8 @@
       if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body id="home">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -57,15 +69,17 @@
   <main>
     <section class="intro" aria-labelledby="greeting">
       <div class="wrap">
-        <p class="role"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 7 7-7 7m9 0h9"/></svg>Full-stack developer</p>
-        <h1 id="greeting">你好，我是<span>邹礼</span></h1>
-        <p class="lead">我做 AI Agent，也参与过 AI 硬件项目。<br>工作中用 Python、Node.js、GCP 和 AWS。</p>
         <p class="now">
-          <span><i class="status-dot"></i>正在入职 <strong>Waybox</strong></span>
-          <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.5"/>
-          </svg>深圳 <time class="clock"></time></span>
+          </svg>
+          深圳 <time class="clock"></time>
         </p>
+        <h1 id="greeting">你好，我是<span>邹礼</span></h1>
+        <div class="lead">
+          <p>也可以叫我 Yuki。我准备去 <a href="#experience">Waybox</a> 做全栈。</p>
+          <p>这里有我写的工具<span class="pet-note" hidden>，还有一只<button class="pet-link" type="button">可以摸的橘猫</button></span>。</p>
+        </div>
         <div class="socials">
           <a href="https://github.com/yukinoshi" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub
@@ -91,121 +105,116 @@
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <div class="section-head">
-        <h2 id="projects-title">精选项目</h2>
+        <h2 id="projects-title">我做过的项目</h2>
         <a class="more" href="https://github.com/yukinoshi?tab=repositories" target="_blank" rel="noopener">
-          全部仓库 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          更多项目 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
         </a>
       </div>
       <article class="feature" id="greeting-assistant" aria-labelledby="assistant-title">
         <div class="feature-copy">
-          <div class="project-head">
-            <svg class="mark greeting" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M8 4h16a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-7l-7 5v-5H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5Z"/>
-              <path d="M10.5 12v1m11-1v1M12 17q4 4.5 8 0"/>
-            </svg>
-            <h3 id="assistant-title">BOSS 直聘打招呼助手</h3>
-          </div>
-          <p class="hook">换个岗位，第一句该讲哪段经历？</p>
-          <p>我把自己写求职开场白的过程做成了一套 Skill。只需整理一次简历和口述经历，就能生成专属的打招呼助手。每次贴上岗位描述，它会挑出最相关的项目，用你做过的事回应招聘方的需求。</p>
-          <p>岗位简评和投递建议单独留给自己看。投递后，还能对照已读、回复和面试邀约，复盘下一版该怎么改。</p>
-          <p>开发版还能用同一份经历定制简历，在本地导出 PDF。哪些岗位要求还缺少依据，助手会单独列一张核对单。</p>
+          <h3 id="assistant-title"><i class="pixel letter" aria-hidden="true"></i>BOSS 直聘打招呼助手</h3>
+          <p>我把旧版里那条「<del>开场白写 100 到 170 字</del>」删了。打个招呼而已，哪用得着那么长？</p>
+          <p>现在贴张岗位截图，再说一件自己做过的事，助手就会帮你写两句。也可以把经历和说话习惯存成自己的 Skill，下次只贴截图就行。</p>
           <div class="feature-links">
-            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#github"/></svg>查看源码
-            </a>
-            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator/tree/8b8e4267538116e99ec949eeda610530debd5abb" target="_blank" rel="noopener">
-              简历生成（开发版）<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-            </a>
+            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>项目主页 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/yukinoshi/BOSS-greeting-skill-generator/blob/main/greeting-skill-generator/SKILL.md" target="_blank" rel="noopener">SKILL.md <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
         <fieldset class="demo">
-          <legend>切换岗位，查看打招呼示例</legend>
+          <legend>拿我的经历举个例子</legend>
+          <label class="length-option">
+            <input type="checkbox" id="shorten" aria-controls="sample-ai sample-front sample-full">
+            短一点
+          </label>
           <div class="examples">
             <input type="radio" id="role-ai" name="role" aria-describedby="sample-ai" checked>
             <label for="role-ai">AI 应用</label>
             <div class="example" id="sample-ai">
-              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>岗位要求<span>用多阶段 Agent 生成前端代码</span></p>
-              <blockquote>您好，我在高木科技做过从设计稿生成网页的 AI Agent。我用 LangGraph 把任务拆成需求分析、页面规划和代码生成，每一步都校验输出，出错可以单独重试。想了解一下你们在代码生成上遇到的难点。</blockquote>
-              <aside><strong>面试追问</strong>重试某一步时，怎么保留前面已经生成的结果？</aside>
+              <p class="job"><svg class="icon" aria-hidden="true"><use href="#job"/></svg>设计稿转代码，支持在线预览</p>
+              <blockquote><span>你好，我在高木实习时也做过设计稿转网页。想问下这个岗前期更偏代码生成，还是在线预览？</span><span class="brief">你好，我也做过设计稿转网页。这个岗更偏生成还是预览？</span></blockquote>
+              <details>
+                <summary>面试可能会问</summary>
+                <p>代码生成到一半出错，怎么只重试失败的那一步？</p>
+              </details>
             </div>
             <input type="radio" id="role-front" name="role" aria-describedby="sample-front">
             <label for="role-front">前端开发</label>
             <div class="example" id="sample-front">
-              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>岗位要求<span>熟悉 Vue 和教学数据可视化</span></p>
-              <blockquote>您好，我在高木学习做过教师端，用 Vue 和 ECharts 展示教学数据。老师想把每道题对应的知识点一起导出，我从后端接口补齐字段，再在前端处理大批量文件下载。看到你们也在做教学工具，想了解一下老师们平时怎么用。</blockquote>
-              <aside><strong>面试追问</strong>一次导出上万道题，怎么避免浏览器卡顿？</aside>
+              <p class="job"><svg class="icon" aria-hidden="true"><use href="#job"/></svg>开发教师用的题库和报表</p>
+              <blockquote><span>你好，看到你们也在做题库。我之前给老师做过一个导出功能，下载试题时能把每道题对应的知识点一起带上。</span><span class="brief">你好，我之前也给老师做过题库，想聊聊这个前端岗。</span></blockquote>
+              <details>
+                <summary>面试可能会问</summary>
+                <p>如果要一次导出上万道题，你会怎么做？</p>
+              </details>
             </div>
             <input type="radio" id="role-full" name="role" aria-describedby="sample-full">
             <label for="role-full">全栈开发</label>
             <div class="example" id="sample-full">
-              <p><svg class="icon" aria-hidden="true"><use href="#job"/></svg>岗位要求<span>能把内容社区从开发做到上线</span></p>
-              <blockquote>您好，我做过一个叫 LearnHub 的学习社区，从 Vue 3 编辑器、Node.js 接口到 Linux 部署都参与了。给文章加 AI 摘要时，我把结果缓存起来，正文改动后才重新生成。想和您聊聊团队接下来要做的社区功能。</blockquote>
-              <aside><strong>面试追问</strong>文章在生成摘要的过程中被修改，怎么避免写入旧摘要？</aside>
+              <p class="job"><svg class="icon" aria-hidden="true"><use href="#job"/></svg>给社区文章加自动摘要</p>
+              <blockquote><span>你好，看到你们想给文章加自动摘要。我在 LearnHub 做过这块，正文没改的话，下次打开就直接读缓存。</span><span class="brief">你好，我给学习社区做过文章摘要，想聊聊你们这个岗。</span></blockquote>
+              <details>
+                <summary>面试可能会问</summary>
+                <p>摘要还没生成完，作者又改了文章，怎么处理？</p>
+              </details>
             </div>
           </div>
         </fieldset>
       </article>
 
       <div class="projects">
-        <a class="project" href="https://github.com/yukinoshi/yukicodeagent-server" target="_blank" rel="noopener">
-          <div class="project-head">
-            <svg class="mark code" viewBox="0 0 32 32" aria-hidden="true">
-              <rect x="2.5" y="4.5" width="27" height="23" rx="4.5"/><path d="M3 10.5h26M7 7.5h.2M11 7.5h.2M11 16l-3 3 3 3m10-6 3 3-3 3m-4-7-2 8"/>
-            </svg>
-            <h3>YukiCodeAgent</h3>
-            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        <article class="project" id="yukicodeagent">
+          <h3><i class="pixel laptop" aria-hidden="true"></i>YukiCodeAgent</h3>
+          <div class="description">
+            <p>给它一张截图、一份 Figma 设计稿，或者直接说想要什么样的网页。生成的页面可以在浏览器里预览，切到代码视图还能翻看各个组件，下载到本地接着改。</p>
+            <p class="stack">Next.js · TypeScript · LangGraph</p>
           </div>
-          <p>输入一段需求、截图或 Figma 设计稿，就能拿到一个可运行的前端页面。</p>
-          <p>我用 LangGraph 编排生成步骤，把生成的代码放进 Sandpack 里运行。可以边看预览边检查源码，满意后再下载到本地继续开发。</p>
-          <div class="stack">Next.js<span>TypeScript</span><span>LangGraph</span></div>
-        </a>
-        <a class="project" href="https://github.com/shengjidaguai-china/BossHunter" target="_blank" rel="noopener">
-          <div class="project-head">
-            <svg class="mark hunter" viewBox="0 0 32 32" aria-hidden="true">
-              <circle cx="15" cy="17" r="12"/><circle cx="15" cy="17" r="6.5"/>
-              <path d="m15 17 9-9m-3 3 .8-5L27 1.8 27 5l3.2.1L26 10.2 21 11Z" fill="var(--tile)"/>
-            </svg>
-            <h3>BossHunter</h3>
-            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
-          </div>
-          <p>我参与开发的开源求职 Agent，主要解决岗位太多、逐条读不完的问题。</p>
-          <p>先按关键词筛一轮，再让模型细读岗位描述，对照简历给出匹配分。候选人自己决定联系谁，后续进度可以在看板里追踪。</p>
-          <div class="stack">Python<span>SQLite</span><span>CDP</span></div>
-        </a>
-        <a class="project" href="https://github.com/yukinoshi/lazyskill" target="_blank" rel="noopener">
-          <div class="project-head">
-            <svg class="mark lazy" viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M18 2 5 18h9l-1 12 14-17h-10Z"/><path d="M6 6v5M3.5 8.5h5M25 22v5m-2.5-2.5h5"/>
-            </svg>
-            <h3>LazySkill</h3>
-            <svg class="icon arrow" aria-hidden="true"><use href="#arrow"/></svg>
-          </div>
-          <p>对话关掉之后，怎么让下一个编程助手知道哪些功能已经做完了？</p>
-          <p>我把需求拆成可测试的场景，让助手先写测试，再实现功能、提交代码。脚本把进度和测试结果存进项目，换个会话也能接着做。</p>
-          <div class="stack">JavaScript<span>QoderWork</span><span>TDD</span></div>
-        </a>
-      </div>
-      <div class="earlier">
-        <article>
-          <div><h3>星链英语</h3><span>2025.12 – 2026.03</span></div>
-          <div>
-            <p>同一个英语单词，放在课文和歌词里可能是两种意思。我把课程、文章和歌词分段存进向量库。学生提问时，助手会先找出相关原文，结合上下文解释词义，再根据学习记录安排下一次练习。</p>
-            <div class="stack">Python<span>FastAPI</span><span>LangChain</span><span>pgvector</span></div>
+          <div class="project-links">
+            <a href="https://github.com/yukinoshi/yukicodeagent-fronted" target="_blank" rel="noopener">前端 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="https://github.com/yukinoshi/yukicodeagent-server" target="_blank" rel="noopener">服务端 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </article>
-        <article>
-          <div><h3>LearnHub</h3><span>2026.02 – 2026.06</span></div>
-          <div>
-            <p>我做了学习社区的前台和管理端，从富文本编辑、图片上传到文章发布和评论。为了避免反复调用大模型，我给文章摘要加了缓存，正文更新时再让旧摘要失效。最后用 Nginx 和 PM2 把服务部署到 Linux 上。</p>
-            <div class="stack">Vue 3<span>Node.js</span><span>Prisma</span><span>Redis</span></div>
+        <article class="project" id="bosshunter">
+          <h3><i class="pixel lens" aria-hidden="true"></i>BossHunter</h3>
+          <div class="description">
+            <p>我参与开发的开源求职工具。它把几家招聘网站的岗位放到一起，先按关键词筛一遍，再逐条和简历比对。要投哪几个，自己选。投过哪些、谁回了消息，也能在这里查。</p>
+            <p class="stack">Python · SQLite · CDP</p>
           </div>
+          <div class="project-links">
+            <a href="https://github.com/shengjidaguai-china/BossHunter" target="_blank" rel="noopener">源码 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="project" id="lazyskill">
+          <h3><i class="pixel disk" aria-hidden="true"></i>LazySkill</h3>
+          <div class="description">
+            <p>我不想每开一个新对话，就得从头解释代码写到哪儿了。干脆让编程助手自己写一份 <code>handoff.md</code>，把做完的事、卡住的地方和下一步打算留在仓库里。</p>
+            <p class="stack">JavaScript · QoderWork · TDD</p>
+          </div>
+          <div class="project-links">
+            <a href="https://github.com/yukinoshi/lazyskill" target="_blank" rel="noopener">源码 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </article>
+        <article class="project" id="xinglian">
+          <h3><i class="pixel audio" aria-hidden="true"></i>星链英语</h3>
+          <div class="description">
+            <p>「这里的 run 是什么意思？」得先知道你在读哪一段，或者刚听了哪句歌词。我做了课程检索，让学习助手先找到原文，再结合上下文解释。下一次练什么，也会参考之前的学习记录。</p>
+            <p class="stack">Python · FastAPI · LangChain · pgvector</p>
+          </div>
+          <div class="project-links">2025.12 – 2026.03</div>
+        </article>
+        <article class="project" id="learnhub">
+          <h3><i class="pixel book" aria-hidden="true"></i>LearnHub</h3>
+          <div class="description">
+            <p>学习社区的前台和管理端都是我写的。除了发文章、传图片和评论，我还加了自动摘要。同一篇文章，生成一次摘要就够了，等作者改了正文再重新生成。</p>
+            <p class="stack">Vue 3 · Node.js · Prisma · Redis</p>
+          </div>
+          <div class="project-links">2026.02 – 2026.06</div>
         </article>
       </div>
     </section>
 
     <section class="wrap section background" id="experience" aria-label="经历、技术栈和开源贡献">
       <div>
-        <h2>个人经历</h2>
+        <h2>工作和学习</h2>
         <ol class="timeline">
           <li>
             <h3>Waybox</h3><span class="current">入职中</span>
@@ -214,8 +223,8 @@
           <li>
             <h3>高木科技</h3><span>2025.12 – 2026.04</span>
             <p>全栈开发实习 · 深圳</p>
-            <p><strong>AI 应用生成平台</strong>　我负责从需求分析到代码生成的工作流。模型生成代码后，程序会扫描依赖、补全缺失的包，再用 AST 修正代码。原本要一两天才能交付的演示页面，现在几分钟就能预览。</p>
-            <p><strong>高木学习教师端</strong>　我参与了题库管理和教学数据展示。老师希望导出的题目能带上知识点，我扩展了 Express 接口，补齐导出字段，并在 Vue 端处理大文件下载。</p>
+            <p><strong>网页生成</strong>　我负责从分析需求到生成网页这段流程。模型偶尔会引用项目里没有的包，我就让程序先查一遍依赖，装好缺的包再跑。以前做个演示页要一两天，后来几分钟就能看到效果。</p>
+            <p><strong>高木学习</strong>　我在教师端做过题库和教学报表。为了让老师导出题目时能一起拿到知识点，我改了后端接口，也处理了浏览器里的批量下载。</p>
           </li>
           <li id="education">
             <h3>广州软件学院</h3><span>2024 – 2026</span>
@@ -230,15 +239,15 @@
         </div>
       </div>
       <div id="skills">
-        <h2>常用技术</h2>
+        <h2>平时用什么</h2>
         <dl class="toolkit">
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9Zm9-2v6m-3-3h6"/></svg>AI 应用</dt>
-            <dd>有 AI Agent 实战经验，也参与过 AI 硬件项目。</dd>
+            <dd>有 AI Agent 和 AI 硬件项目的实战经验。</dd>
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 7-5 5 5 5M18 7l5 5-5 5m-4-13-4 16"/></svg>前端开发</dt>
-            <dd>常用 TypeScript、Vue 和 React。用 Next.js 搭应用，做过在线代码预览、富文本编辑器和 ECharts 数据看板。</dd>
+            <dd>主要用 TypeScript、Vue 和 React。写过在线代码预览、富文本编辑器和教学数据看板。</dd>
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h2m-2 11h2"/></svg>后端开发</dt>
@@ -246,11 +255,11 @@
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19a5 5 0 0 1-1-9.9 6.5 6.5 0 0 1 12.6 1A4.5 4.5 0 0 1 18 19Z"/></svg>云平台</dt>
-            <dd>工作中使用过 Google Cloud（GCP）和 Amazon Web Services（AWS）。</dd>
+            <dd>工作中用过 Google Cloud（GCP）和 AWS。</dd>
           </div>
           <div>
             <dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>数据与部署</dt>
-            <dd>用 PostgreSQL 或 MySQL 存业务数据，Redis 缓存热点内容。用 Docker 管理运行环境，在 Linux 上配置 Nginx、HTTPS 和 PM2。</dd>
+            <dd>PostgreSQL、MySQL 和 Redis。部署用过 Docker、Linux、Nginx 和 PM2。</dd>
           </div>
         </dl>
         <div class="contributions" id="highlights">
@@ -263,8 +272,8 @@
 
     <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
       <div>
-        <h2 id="contact-title">联系我</h2>
-        <p>我也会在 <a href="https://space.bilibili.com/33738955" target="_blank" rel="noopener">B 站</a> 分享 AI 开发过程。想聊项目或一起做点东西，欢迎来信。</p>
+        <h2 id="contact-title">给我写信</h2>
+        <p>哪个工具用着别扭，欢迎直接告诉我。只想打个招呼也行，没有字数要求。</p>
       </div>
       <div class="address">
         <a href="mailto:2972854873@qq.com">2972854873@qq.com</a>
