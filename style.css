@@ -214,6 +214,9 @@ h1 svg { position: absolute; left: -4%; bottom: -.115em; width: 111%; height: .2
 .concise { --tile: var(--tile-4); color: #336fbd; }
 [data-theme="dark"] .mark { stroke: color-mix(in srgb, currentColor, white 35%); }
 .project p { color: var(--copy); margin: 15px 0 17px; font-size: 16px; line-height: 1.75; text-wrap: balance; }
+@media (min-width: 375px) {
+  .project p span { display: block; }
+}
 .stack { margin-top: auto; color: var(--muted); font-size: 14px; font-weight: 500; }
 .stack span::before { content: "·"; margin: 0 9px; font-weight: 700; }
 .archive { margin-top: 18px; }
@@ -265,7 +268,7 @@ h1 svg { position: absolute; left: -4%; bottom: -.115em; width: 111%; height: .2
   column-gap: 11px;
 }
 .contributions a + a { border-top: 1px dashed var(--rule); margin-top: 22px; padding-top: 22px; }
-.contributions p { grid-column: 2 / 4; }
+.contributions p { grid-column: 2 / 4; text-wrap: pretty; }
 .merge { color: var(--purple); }
 .contact {
   display: flex;
@@ -296,7 +299,7 @@ footer { padding: 26px 0 34px; color: var(--muted); border-top: 1px solid var(--
   .stack { font-size: 13px; }
   .lead { margin-top: 20px; }
 }
-@media (max-width: 740px) {
+@media (max-width: 759px) {
   :root { --gutter: 6vw; --bar: 66px; }
   .wrap { max-width: 540px; }
   nav { gap: 20px; }
